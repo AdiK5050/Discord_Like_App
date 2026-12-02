@@ -13,12 +13,18 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
     }
+    plugins {
+        kotlin("jvm") version "2.5.0"
+    }
 }
 
 dependencyResolutionManagement {
     versionCatalogs {
         create("jetbrains") {
             from(files("gradle/jetbrains.versions.toml"))
+        }
+        create("ktorLibs") {
+            from(files("gradle/ktorLibs.versions.toml"))
         }
     }
     repositories {
@@ -39,3 +45,4 @@ plugins {
 
 include(":composeApp")
 include(":androidApp")
+include(":server")
