@@ -10,16 +10,18 @@ import androidx.room.TypeConverters
     UserEntity::class,
     ChannelEntity::class,
     MessageEntity::class,
-    ChannelMembersEntity::class
+    ChannelMembersEntity::class,
+    ReactionEntity::class
                         ],
     exportSchema = true,
-    version = 7)
+    version = 8)
 @TypeConverters(MessageTypeConverter::class)
 @ConstructedBy (AppDatabaseConstructor::class)
 abstract class AppDatabase: RoomDatabase() {
     abstract fun getUserDao(): UserDao
     abstract fun getChannelDao(): ChannelDao
     abstract fun getMessageDao(): MessageDao
+    abstract fun getReactionDao(): ReactionDao
 }
 
 // The Room compiler generates the `actual` implementations.
